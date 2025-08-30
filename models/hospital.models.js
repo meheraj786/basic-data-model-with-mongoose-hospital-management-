@@ -1,0 +1,31 @@
+import mongoose from "mongoose";
+
+const hospitalSchema = mongoose.Schema(
+  {
+    name: {
+      type: String,
+      required: true,
+    },
+    address1: {
+      type: String,
+      required: true,
+    },
+    address2: {
+      type: String,
+    },
+    city: {
+      type: String,
+      required: true,
+    },
+    pinCode: {
+      type: String,
+      required: true,
+    },
+    specializedIn: [{
+      type: String,
+    }],
+  },
+  { timestamp: true }
+);
+
+export const Hospital = mongoose.model("Hospital", hospitalSchema);
